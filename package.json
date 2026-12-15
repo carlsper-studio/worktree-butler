@@ -1,0 +1,23 @@
+{
+  "name": "worktree-butler",
+  "version": "0.1.0",
+  "description": "Inspect Git worktrees and flag local changes and commits absent from a base branch.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlsper-studio/worktree-butler.git"
+  },
+  "type": "module",
+  "bin": {
+    "wtb": "./cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}
