@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,19 +81,25 @@ test('keeps scanning after a missing locked checkout and skips prunable ones', t
 test('a locked checkout missing its .git file cannot inherit a clean parent status', t => {
   const { root, cwd, git, run } = fixture(t);
   const parent = process.platform === 'win32' ? 'nested;dir' : 'nested:dir';
-  const child = join(cwd, parent, 'child');
   writeFileSync(join(cwd, '.git', 'info', 'exclude'), parent + '/\n');
-  git('worktree', 'add', '-q', '--detach', child);
-  git('worktree', 'lock', child);
-  renameSync(join(child, '.git'), join(root, 'saved-gitfile'));
-  writeFileSync(join(child, 'new file'), 'uncommitted');
+  for (const name of ['missing', 'directory']) {
+    const child = join(cwd, parent, name);
+    git('worktree', 'add', '-q', '--detach', child);
+    git('worktree', 'lock', child);
+    renameSync(join(child, '.git'), join(root, name));
+    if (name === 'directory') mkdirSync(join(child, '.git'));
+    writeFileSync(join(child, 'new file'), 'uncommitted');
+  }
   const result = run(['scan', '--json']);
   assert.equal(result.status, 2, result.stdout);
-  const [primary, nested] = JSON.parse(result.stdout).worktrees;
+  const [primary, ...nested] = JSON.parse(result.stdout).worktrees;
   assert.equal(primary.dirty, false);
-  assert.deepEqual(nested.flags, ['locked', 'inspection failed']);
-  assert.equal(nested.dirty, null);
-  assert.equal(nested.commitsOutsideBase, null);
+  assert.equal(nested.length, 2);
+  for (const row of nested) {
+    assert.deepEqual(row.flags, ['locked', 'inspection failed']);
+    assert.equal(row.dirty, null);
+    assert.equal(row.commitsOutsideBase, null);
+  }
 });
 
 test('a base missing locally stays unavailable even with a partial clone remote', t => {

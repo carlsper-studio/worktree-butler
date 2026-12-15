@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { accessSync, realpathSync } from 'node:fs';
+import { realpathSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const usage = 'Usage: wtb scan [--base <revision>] [--json]';
@@ -40,8 +40,9 @@ function inspect(record, current, base, index, counts) {
   if (fields.bare || fields.prunable) return row;
   try {
     if (realpathSync(path) === current) flags.push('current');
-    // Without its own .git entry, status could discover a parent checkout.
-    accessSync(join(path, '.git'));
+    // Linked checkouts need a .git file. An empty directory lets Git find the parent instead.
+    const metadata = statSync(join(path, '.git'));
+    if (index > 0 && !metadata.isFile()) throw new Error('Invalid worktree link');
     row.dirty = git(['status', '--porcelain=v1', '-z', '--untracked-files=normal'], path).length > 0;
     if (row.dirty) flags.push('local changes');
     row.commitsOutsideBase = countCommitsOutsideBase(base, fields.HEAD, counts);
