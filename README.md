@@ -20,7 +20,7 @@ Use it before deciding which directories to keep. Scans use local Git refs and l
 ## What you get
 
 - **Checkout context.** See which worktree is primary and where you ran the scan.
-- **Local changes.** Detect edits and untracked files that appear in Git status.
+- **Local changes.** Detect edits and untracked files using each checkout's own Git index. Changes staged only in an alternate `GIT_INDEX_FILE` are outside the scan.
 - **Commit counts.** Count commits that your selected base cannot reach.
 - **JSON output.** Inspect paths, branches, flags and commit IDs from other tools.
 
@@ -33,7 +33,7 @@ npx worktree-butler scan
 npx worktree-butler scan --base origin/main --json
 ```
 
-The first command compares against the current checkout's HEAD. The second uses your local copy of `origin/main`. Worktree Butler never fetches. The installed command is `wtb`.
+The first command compares against the current checkout's HEAD. The second uses your local copy of `origin/main`. Worktree Butler never fetches. In a partial clone, the base commit and the history needed for counts must be available locally. The installed command is `wtb`.
 
 ## Read a scan
 

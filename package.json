@@ -18,6 +18,7 @@
     "cli.js"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:package": "node check-package.js"
   }
 }

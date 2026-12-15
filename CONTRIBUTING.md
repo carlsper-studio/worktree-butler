@@ -12,8 +12,10 @@ Use Node.js 22 with npm and Git. A fresh checkout needs no dependency installati
 
 ```sh
 npm test
-npm pack --dry-run
+npm run test:package
 ```
+
+`npm run test:package` packs the project, checks the file list and installs the tarball offline in a temporary directory. It runs the installed `wtb scan --json` on a fresh Git repository. Use `npm pack --dry-run` to inspect the file list yourself.
 
 `cli.js` parses NUL-delimited Git worktree records and reports each checkout relative to a base commit. Scan a disposable Git repository with a locked worktree and an untracked file. Compare the worktree list and file status before and after the scan.
 
