@@ -78,6 +78,24 @@ test('keeps scanning after a missing locked checkout and skips prunable ones', t
   assert.equal(worktrees.find(r => r.branch === 'working').commitsOutsideBase, 0);
 });
 
+test('a locked checkout missing its .git file cannot inherit a clean parent status', t => {
+  const { root, cwd, git, run } = fixture(t);
+  const parent = process.platform === 'win32' ? 'nested;dir' : 'nested:dir';
+  const child = join(cwd, parent, 'child');
+  writeFileSync(join(cwd, '.git', 'info', 'exclude'), parent + '/\n');
+  git('worktree', 'add', '-q', '--detach', child);
+  git('worktree', 'lock', child);
+  renameSync(join(child, '.git'), join(root, 'saved-gitfile'));
+  writeFileSync(join(child, 'new file'), 'uncommitted');
+  const result = run(['scan', '--json']);
+  assert.equal(result.status, 2, result.stdout);
+  const [primary, nested] = JSON.parse(result.stdout).worktrees;
+  assert.equal(primary.dirty, false);
+  assert.deepEqual(nested.flags, ['locked', 'inspection failed']);
+  assert.equal(nested.dirty, null);
+  assert.equal(nested.commitsOutsideBase, null);
+});
+
 test('a base missing locally stays unavailable even with a partial clone remote', t => {
   const { root, git, run } = fixture(t);
   const remote = join(root, 'remote');

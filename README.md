@@ -20,7 +20,7 @@ Use it before deciding which directories to keep. Scans use local Git refs and l
 ## What you get
 
 - **Checkout context.** See which worktree is primary and where you ran the scan.
-- **Local changes.** Detect edits and untracked files that appear in Git status.
+- **Local changes.** Detect edits and untracked files using each checkout's own Git index. Changes staged only in an alternate `GIT_INDEX_FILE` are outside the scan.
 - **Commit counts.** Count commits that your selected base cannot reach.
 - **JSON output.** Inspect paths, branches, flags and commit IDs from other tools.
 

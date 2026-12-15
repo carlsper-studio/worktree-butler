@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { realpathSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { accessSync, realpathSync } from 'node:fs';
+import { join } from 'node:path';
 
 const usage = 'Usage: wtb scan [--base <revision>] [--json]';
 
@@ -13,8 +13,7 @@ for (const key of ['GIT_DIR', 'GIT_COMMON_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE
 
 const git = (args, cwd) => execFileSync('git', ['--no-optional-locks', ...args], {
   cwd,
-  // A missing .git file must not redirect status to an enclosing checkout.
-  env: cwd ? { ...statusEnv, GIT_CEILING_DIRECTORIES: dirname(cwd) } : gitEnv,
+  env: cwd ? statusEnv : gitEnv,
   encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024
 });
 
@@ -41,6 +40,8 @@ function inspect(record, current, base, index, counts) {
   if (fields.bare || fields.prunable) return row;
   try {
     if (realpathSync(path) === current) flags.push('current');
+    // Without its own .git entry, status could discover a parent checkout.
+    accessSync(join(path, '.git'));
     row.dirty = git(['status', '--porcelain=v1', '-z', '--untracked-files=normal'], path).length > 0;
     if (row.dirty) flags.push('local changes');
     row.commitsOutsideBase = countCommitsOutsideBase(base, fields.HEAD, counts);
