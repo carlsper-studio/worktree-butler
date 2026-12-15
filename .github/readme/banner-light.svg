@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="290" viewBox="0 0 1160 290" role="img" aria-labelledby="title description">
+  <title id="title">Worktree Butler</title>
+  <desc id="description">Inspect your checkouts before cleaning up.</desc>
+  <rect width="1160" height="290" rx="24" fill="#eaf9f4"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="71" font-size="17" font-weight="bold" letter-spacing="3" fill="#087260">CARLSPER STUDIO</text>
+    <text x="60" y="163" font-size="76" font-weight="bold" letter-spacing="-3" fill="#161b29">Worktree Butler</text>
+    <text x="64" y="222" font-size="26" fill="#161b29">Inspect your checkouts before cleaning up.</text>
+  </g>
+  <g transform="translate(790 55)" fill="none" stroke="#087260" stroke-width="7">
+ <path d="M15 90H280M60 90C113 90 91 17 146 17H246M100 90C153 90 131 163 186 163H221"/>
+ <g fill="#eaf9f4"><circle cx="15" cy="90" r="14"/><circle cx="147" cy="17" r="12"/><circle cx="183" cy="163" r="12"/><circle cx="164" cy="90" r="12"/></g>
+ <g fill="#087260"><circle cx="246" cy="17" r="13"/><circle cx="221" cy="163" r="13"/><circle cx="280" cy="90" r="13"/></g></g>
+</svg>

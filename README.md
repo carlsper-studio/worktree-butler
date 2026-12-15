@@ -1,38 +1,59 @@
-# Worktree Butler
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/banner-dark.svg" />
+    <img src="./.github/readme/banner-light.svg" width="100%" alt="Worktree Butler. Inspect your checkouts before cleaning up." />
+  </picture>
+</p>
 
-Find Git checkouts that need attention before you clean up. The read-only
-`wtb scan` command works inside any standard checkout or linked worktree.
-Requires Node.js 20+ and Git with support for `git worktree list --porcelain -z`.
+<h1 align="center">Worktree Butler</h1>
+<p align="center">See which Git worktrees need attention before cleanup.</p>
+<p align="center">
+  <a href="https://www.npmjs.com/package/worktree-butler">npm</a> ·
+  <a href="https://github.com/carlsper-studio/worktree-butler/discussions">Discussions</a> ·
+  <a href="./SECURITY.md">Security</a>
+</p>
+
+Worktree Butler lists the checkouts in a Git repository and flags local changes, locks and commits outside a base revision. It works in the primary checkout and linked worktrees.
+
+Use it before deciding which directories to keep. Scans use local Git refs and leave the worktrees and branches untouched. You need Node.js 20+ and Git with support for `git worktree list --porcelain -z`.
+
+## What you get
+
+- **Checkout context.** See which worktree is primary and where you ran the scan.
+- **Local changes.** Detect edits and untracked files that appear in Git status.
+- **Commit counts.** Count commits that your selected base cannot reach.
+- **JSON output.** Inspect paths, branches, flags and commit IDs from other tools.
+
+## Try it
+
+Run from a Git checkout. Choose a base that exists in your local repository.
 
 ```sh
-npx worktree-butler scan --base main
+npx worktree-butler scan
 npx worktree-butler scan --base origin/main --json
 ```
 
-For a local installation, run `npm install --save-dev worktree-butler`,
-then `npx wtb scan`.
+The first command compares against the current checkout's HEAD. The second uses your local copy of `origin/main`. Worktree Butler never fetches. The installed command is `wtb`.
 
-## Reading a scan
+## Read a scan
 
-The default base is the current checkout's HEAD. Choose an explicit base
-to check whether topic commits are reachable from your release branch.
-The scan uses local refs and never fetches.
+| Flag | Meaning |
+| --- | --- |
+| `primary` | Git's original checkout |
+| `current` | The checkout where you invoked the scan |
+| `locked` or `prunable` | Git reports a locked checkout or stale worktree metadata |
+| `local changes` | Git sees tracked edits or untracked files |
+| `commits outside base` | At least one commit is unreachable from the selected base |
+| `inspection failed` | Git or the filesystem prevented a complete scan |
 
-- **primary** identifies the original checkout. **current** is where you ran the command.
-- **locked** and **prunable** come from Git's worktree metadata.
-- **local changes** includes tracked edits and untracked files visible to Git.
-- **commits outside base** counts commits unreachable from the selected base.
-  Squash merges can leave these commits behind even after the code ships.
+A squash merge can leave commits outside the base even when their changes have shipped. A clean checkout can still contain ignored files or belong to a running agent. Check both before removing it.
 
-JSON includes the resolved base commit and one entry per worktree. A null
-dirty flag or commit count means that check was unavailable. Exit code 2
-indicates a failed inspection. Invalid commands and base refs return 1.
+In JSON, a null dirty flag or commit count means the check was unavailable. Exit code 2 indicates a failed inspection. Invalid commands and base refs return 1.
 
-A clean checkout can still hold ignored files or belong to an active agent.
-Check both before removing it. Worktree Butler leaves all checkouts and branches intact.
+## Contributing
 
-## Development
+Run `npm test` from a source checkout. The [contributing guide](./CONTRIBUTING.md) explains how to reproduce a problem and submit a change.
 
-Run `npm test` to scan a temporary Git repository with a locked, modified worktree.
+## License
 
-MIT licensed.
+[MIT](./LICENSE)

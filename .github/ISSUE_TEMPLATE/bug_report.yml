@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem in Worktree Butler.
+title: "[Bug] "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Replace private repository paths, usernames and branch names with examples.
+        Report security problems [privately](https://github.com/carlsper-studio/worktree-butler/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment and version
+      description: Include the OS, Git and Node.js versions, and Worktree Butler version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe a minimal set of worktrees, the base revision, the command and the flags you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include relevant output after removing private details.
+    validations:
+      required: true
