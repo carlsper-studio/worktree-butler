@@ -33,7 +33,7 @@ npx worktree-butler scan
 npx worktree-butler scan --base origin/main --json
 ```
 
-The first command compares against the current checkout's HEAD. The second uses your local copy of `origin/main`. Worktree Butler never fetches. The installed command is `wtb`.
+The first command compares against the current checkout's HEAD. The second uses your local copy of `origin/main`. Worktree Butler never fetches. In a partial clone, the base commit and the history needed for counts must be available locally. The installed command is `wtb`.
 
 ## Read a scan
 

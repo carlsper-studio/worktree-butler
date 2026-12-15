@@ -8,6 +8,7 @@ Use Node.js 22 and npm with Git. The package uses JavaScript modules and has no 
 
 ```sh
 npm test
+npm run test:package
 npm pack --dry-run
 ```
 

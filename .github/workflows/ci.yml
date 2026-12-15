@@ -78,6 +78,7 @@ jobs:
           assert.equal(new Set(users.map(user => user.id)).size, users.length);
           JS
       - run: npm test
+      - run: npm run test:package
 
   report:
     needs: [authorize, test]
